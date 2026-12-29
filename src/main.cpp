@@ -1,6 +1,6 @@
 #include <Arduino.h>
 
-#define servoPin 21 
+#define servoPin 13 
 const int TRIG_PIN = 25;
 const int ECHO_PIN = 26;
 const int buzzerPin = 17;
