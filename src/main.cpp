@@ -5,11 +5,11 @@ const int TRIG_PIN = 25;
 const int ECHO_PIN = 26;
 const int buzzerPin = 17;
 const int ledPin = 15;
+const int potPin = 34;
 
 const int servoChannel = 0;
 const int buzzerChannel = 8;
 
-const int dangerDistance = 20; 
 int i = 0;
 
 unsigned long previousLedMillis = 0;
@@ -40,6 +40,8 @@ void setup()
     pinMode(TRIG_PIN, OUTPUT);
     pinMode(ECHO_PIN, INPUT);
     pinMode(ledPin, OUTPUT);
+
+    analogReadResolution(12);
 }
 
 void blinkLED() 
@@ -90,6 +92,13 @@ void ultrasound()
         Serial.println(" cm");
     }
 
+    int dangerDistance = analogRead(potPin) / 40.95;
+    if (dangerDistance < 10) {
+        dangerDistance = 10;
+    } else if (dangerDistance > 100) {
+        dangerDistance = 100;
+    } 
+    Serial.println("Danger Distance: " + String(dangerDistance) + " cm");
     if (duration_us > 0 && distance_cm < dangerDistance) {
         Serial.println("Object detected within danger distance!");
         blinkLED();
